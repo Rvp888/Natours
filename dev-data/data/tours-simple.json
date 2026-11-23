@@ -133,35 +133,5 @@
     "imageCover": "tour-9-cover.jpg",
     "images": ["tour-9-1.jpg", "tour-9-2.jpg", "tour-9-3.jpg"],
     "startDates": ["2021-12-16,10:00", "2022-01-16,10:00", "2022-12-12,10:00"]
-  },
-  {
-    "id": 9,
-    "name": "New Test Tour",
-    "duration": 1,
-    "maxGroupSize": 1,
-    "difficulty": "easy",
-    "price": 200,
-    "summary": "Test tour",
-    "imageCover": "tour-3-cover.jpg"
-  },
-  {
-    "id": 10,
-    "name": "New Test Tour 2",
-    "duration": 5,
-    "maxGroupSize": 2,
-    "difficulty": "easy",
-    "price": 400,
-    "summary": "Test tour",
-    "imageCover": "tour-3-cover.jpg"
-  },
-  {
-    "id": 11,
-    "name": "New Test Tour 3",
-    "duration": 2,
-    "maxGroupSize": 3,
-    "difficulty": "easy",
-    "price": 500,
-    "summary": "Test tour",
-    "imageCover": "tour-3-cover.jpg"
   }
 ]
