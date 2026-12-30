@@ -17,6 +17,7 @@ exports.signup = catchAsync(async (req, res, next) => {
     email: req.body.email,
     password: req.body.password,
     passwordConfirm: req.body.passwordConfirm,
+    role: req.body.role,
   });
 
   const token = signToken(newUser._id);
@@ -71,7 +72,7 @@ exports.protect = catchAsync(async (req, res, next) => {
   }
   // 2) token verification
   const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET); // this function decodes the token and verifies
-  console.log('decoded', decoded);
+  // console.log('decoded', decoded);
 
   // 3) Check if user still exists
   const user = await User.findById(decoded.id);
@@ -95,3 +96,16 @@ exports.protect = catchAsync(async (req, res, next) => {
   req.user = user;
   next();
 });
+
+exports.restrictTo = (...roles) => {
+  return (req, res, next) => {
+    // roles ['admin", "lead-guide"]
+    if (!roles.includes(req.user.role)) {
+      return next(
+        new AppError('You do not have permission to perform this action.', 403),
+      );
+    }
+
+    next();
+  };
+};
